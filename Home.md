@@ -73,31 +73,33 @@ Você precisará ter instalado em sua máquina:
     ```
     O servidor de desenvolvimento será iniciado em `http://localhost:3001` (ou outra porta disponível).
 
-## 3. Desafios e Ideias para o Hackathon (Foco em UI/UX)
+## 3. Desafios e Ideias para o Hackathon (Foco em Inovação e Arquitetura)
 
-O objetivo é transformar a interface em algo excepcional, focado na usabilidade e na experiência do usuário.
+O objetivo é ir além da implementação básica, focando em **integração avançada** com o backend e **melhorias arquiteturais** para escalabilidade e reuso.
 
-### 3.1. Desafios de Interface e Experiência do Usuário (UI/UX)
+### 3.1. Desafios de Integração e UX Avançada
 
-*   **Dashboard de Métricas em Tempo Real:**
-    *   Crie um **Dashboard** atraente para a visão `/admin/home` que exiba métricas chave (ex: tickets abertos hoje, tempo médio de resposta, tickets por setor) usando gráficos e visualizações de dados (bibliotecas como `recharts` ou `chart.js`).
-    *   Implemente a conexão com o WebSocket do Backend para atualizar contadores e gráficos em tempo real.
-*   **Melhoria do Fluxo de Abertura de Chamado (Aluno):**
-    *   Redesenhe o formulário de abertura de chamado para ser um processo **guiado e multi-etapas** (wizard), tornando a coleta de informações mais intuitiva e menos intimidadora para o aluno.
-    *   Adicione um recurso de **sugestão de categoria/setor** baseado em palavras-chave digitadas no título/descrição (simulando a integração com o LLM do desafio de Backend).
-*   **Tema Escuro (Dark Mode) Completo:**
-    *   Implemente um **Tema Escuro** que possa ser ativado pelo usuário e que se aplique de forma consistente a todos os componentes e páginas da aplicação.
-*   **Sistema de Notificações Visuais:**
-    *   Melhore a página `/aluno/notificacoes` e `/admin/notificacoes` para exibir notificações de forma clara e organizada (ex: agrupadas por ticket, com filtros de lidas/não lidas).
-    *   Crie um **pop-up/toast** de notificação que apareça em qualquer página quando uma nova mensagem ou atualização de status for recebida (usando o WebSocket).
+*   **Integração Visual do LLM (Classificação de Tickets):**
+    *   Crie uma interface no detalhe do ticket (visão Admin) que exiba a **sugestão de classificação** (setor, prioridade, categoria) feita pelo LLM do Backend.
+    *   Implemente um fluxo de **revisão e confirmação** onde o administrador pode aceitar a sugestão com um clique ou editá-la antes de salvar.
+    *   Adicione um indicador visual (ex: um ícone de "IA Sugeriu") para destacar a automação.
+*   **Visualização de SLA em Tempo Real:**
+    *   Desenvolva um componente de **cronômetro/barra de progresso** que monitore o tempo restante para o SLA de um ticket.
+    *   O componente deve mudar de cor (verde, amarelo, vermelho) conforme o prazo se aproxima ou é violado, fornecendo um alerta visual imediato.
+*   **Sistema de Feedback e Avaliação de Atendimento:**
+    *   Após o fechamento de um ticket, crie uma interface simples e amigável (ex: modal ou toast) para o aluno fornecer uma **avaliação** (estrelas, NPS) e um comentário sobre o atendimento.
+    *   Desenvolva a tela de **Relatórios** para exibir a média de satisfação e os comentários.
 
-### 3.2. Desafios de Performance e Arquitetura
+### 3.2. Desafios Arquiteturais e de Reuso
 
-*   **Otimização de Carregamento de Dados:**
-    *   Implemente técnicas de **paginação** e **virtualização de listas** nas páginas de listagem de tickets (ex: `/admin/chamados`) para garantir que a interface permaneça rápida mesmo com milhares de registros.
-    *   Utilize o **React Query** (ou similar) para gerenciar o estado assíncrono e fazer *caching* inteligente dos dados da API.
-*   **Internacionalização (i18n):**
-    *   Prepare a aplicação para suportar múltiplos idiomas, implementando uma biblioteca de i18n (ex: `next-i18next` ou `react-i18next`) e traduzindo os textos chave.
+*   **Criação de um Design System Básico:**
+    *   Refatore os componentes de UI mais comuns (botões, inputs, cards, tabelas) para um **Design System** isolado.
+    *   Opcional: Utilize ferramentas como **Storybook** para documentar e visualizar esses componentes fora da aplicação principal, promovendo o reuso e a consistência.
+*   **Otimização de Carregamento de Dados com React Query:**
+    *   Implemente o **React Query** (ou uma biblioteca similar de gerenciamento de estado assíncrono) para lidar com o *caching*, sincronização e atualização de dados da API.
+    *   O objetivo é reduzir o número de requisições desnecessárias e melhorar a experiência do usuário em termos de velocidade e reatividade.
+*   **Melhoria do Fluxo de Abertura de Chamado (Wizard):**
+    *   Redesenhe o formulário de abertura de chamado para ser um processo **guiado e multi-etapas** (wizard), utilizando um componente de estado centralizado (ex: `useReducer` ou Redux/Zustand) para gerenciar os dados entre as etapas.
 
 ---
 
